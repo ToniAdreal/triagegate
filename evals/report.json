@@ -1,0 +1,21 @@
+{
+  "applied": 15,
+  "applied_accuracy": 1.0,
+  "confident_errors_with_gate": 0,
+  "confident_errors_without_gate": 1,
+  "duplicate_precision": 1.0,
+  "duplicate_recall": 0.75,
+  "duplicates_expected": 4,
+  "duplicates_found": 3,
+  "escalated": 17,
+  "escalation_rate": 0.531,
+  "escalation_reasons": {
+    "1 supporting term(s) below card floor 2": 12,
+    "label 'security' is outside this card": 3,
+    "no label reached the evidence floor": 1,
+    "possible duplicate at similarity 0.62 is ambiguous": 1
+  },
+  "evidence_chain_verifies": true,
+  "issues": 32,
+  "proposal_accuracy": 0.969
+}
