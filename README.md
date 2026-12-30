@@ -128,6 +128,24 @@ wrote myself, so they show the behaviour of the gate, not skill on unseen data;
 the judges' hidden runs will be harder, and the one declined case here is a
 failure with no observable signal at all.
 
+## Finishing after a stop
+
+A batch of issues is handled by a queue runner that writes each finished issue to
+a checkpoint before starting the next one, so a run that is killed halfway can be
+started again and picks up at the first issue it never wrote down:
+
+```bash
+python3 -m triagegate.cli --queue data/synthetic_issues.json --state traces/queue.jsonl --fresh --limit 10
+# stop here on purpose
+python3 -m triagegate.cli --queue data/synthetic_issues.json --state traces/queue.jsonl
+```
+
+Observed on the 32-issue set: 10 handled, then a resumed run starting at 10 and
+handling 7 (17 done), then a third run starting at 17 and finishing all 32. The
+hash chain verifies at every step (`chain_ok: true`), and the resumed run rebuilds
+the duplicate-detection pool from the checkpoint, so a duplicate found after a
+restart is still matched against the issues that arrived before it.
+
 ## Where the label comes from
 
 The label is produced by a pluggable backend (`triagegate/model.py`):
