@@ -266,3 +266,26 @@ class AdapterTests(unittest.TestCase):
         diagnosis = diagnose(run)
         self.assertEqual(diagnosis.verdict, "located")
         self.assertEqual(diagnosis.step, 2)
+
+
+class QueueTests(unittest.TestCase):
+    def test_queue_finishes_after_a_stop(self) -> None:
+        import json
+        import tempfile
+
+        from triagegate.queue import run_queue
+
+        data = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "data", "synthetic_issues.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "queue.jsonl")
+            first = run_queue(data, state, tracer=NullTracer(), limit=5)
+            self.assertEqual(first["completed"], 5)
+            self.assertTrue(first["chain_ok"])
+            second = run_queue(data, state, tracer=NullTracer())
+            self.assertEqual(second["resumed_from"], 5)
+            self.assertEqual(second["completed"], second["total"])
+            self.assertTrue(second["chain_ok"])
+            with open(state, encoding="utf-8") as fh:
+                rows = [json.loads(line) for line in fh if line.strip()]
+            self.assertEqual([row["index"] for row in rows], list(range(second["total"])))
