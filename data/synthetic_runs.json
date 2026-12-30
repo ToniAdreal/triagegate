@@ -1,0 +1,388 @@
+{
+  "reference": {
+    "run_id": "REF-1",
+    "outcome": "success",
+    "steps": [
+      {
+        "index": 0,
+        "action": "plan",
+        "tool": "",
+        "args": "",
+        "observation": "plan: fetch invoice, parse total",
+        "status": "ok"
+      },
+      {
+        "index": 1,
+        "action": "call",
+        "tool": "http.get",
+        "args": "url=/invoices/42",
+        "observation": "200 ok, 812 bytes",
+        "status": "ok"
+      },
+      {
+        "index": 2,
+        "action": "call",
+        "tool": "json.parse",
+        "args": "field=total",
+        "observation": "total=1240.00",
+        "status": "ok"
+      },
+      {
+        "index": 3,
+        "action": "answer",
+        "tool": "",
+        "args": "",
+        "observation": "invoice total 1240.00",
+        "status": "ok"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "R-1",
+      "outcome": "failure",
+      "failing_step": 2,
+      "cause": "error_observation",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "call",
+          "tool": "json.parse",
+          "args": "field=total",
+          "observation": "JSONDecodeError at char 0",
+          "status": "error"
+        },
+        {
+          "index": 3,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "no answer",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "R-2",
+      "outcome": "failure",
+      "failing_step": 4,
+      "cause": "repeat_loop",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 3,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 4,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "timeout after 30s",
+          "status": "error"
+        },
+        {
+          "index": 5,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "no answer",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "R-3",
+      "outcome": "failure",
+      "failing_step": 1,
+      "cause": "empty_observation",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "search.index",
+          "args": "q=invoice",
+          "observation": "",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "cannot find invoice",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "R-4",
+      "outcome": "failure",
+      "failing_step": 1,
+      "cause": "diverges_from_reference",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.post",
+          "args": "url=/invoices/42/void",
+          "observation": "202 accepted",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "invoice voided",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "R-5",
+      "outcome": "failure",
+      "failing_step": 3,
+      "cause": "error_observation",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "call",
+          "tool": "json.parse",
+          "args": "field=total",
+          "observation": "total=1240.00",
+          "status": "ok"
+        },
+        {
+          "index": 3,
+          "action": "call",
+          "tool": "http.post",
+          "args": "url=/ledger",
+          "observation": "",
+          "status": "error"
+        },
+        {
+          "index": 4,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "posted",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "S-1",
+      "outcome": "success",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/43",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "call",
+          "tool": "json.parse",
+          "args": "field=total",
+          "observation": "total=88.00",
+          "status": "ok"
+        },
+        {
+          "index": 3,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "total 88.00",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "S-2",
+      "outcome": "success",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "search.index",
+          "args": "q=invoice",
+          "observation": "3 hits",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "3 invoices found",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "S-3",
+      "outcome": "success",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/44",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "total 15.00",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "run_id": "R-6",
+      "outcome": "failure",
+      "failing_step": 2,
+      "cause": "wrong_answer",
+      "steps": [
+        {
+          "index": 0,
+          "action": "plan",
+          "tool": "",
+          "args": "",
+          "observation": "plan",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "action": "call",
+          "tool": "http.get",
+          "args": "url=/invoices/42",
+          "observation": "200 ok",
+          "status": "ok"
+        },
+        {
+          "index": 2,
+          "action": "call",
+          "tool": "json.parse",
+          "args": "field=total",
+          "observation": "total=1240.00",
+          "status": "ok"
+        },
+        {
+          "index": 3,
+          "action": "answer",
+          "tool": "",
+          "args": "",
+          "observation": "invoice total 14.20",
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}
