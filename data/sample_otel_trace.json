@@ -1,0 +1,10 @@
+{
+  "spans": [
+    {"traceId": "demo-trace-1", "name": "plan", "startTimeUnixNano": 100, "attributes": {}},
+    {"traceId": "demo-trace-1", "name": "http.get", "startTimeUnixNano": 200,
+     "attributes": {"tool": "http.get", "args": "url=/invoices/42", "output": "200 ok"}},
+    {"traceId": "demo-trace-1", "name": "json.parse", "startTimeUnixNano": 300,
+     "attributes": {"tool": "json.parse", "args": "field=total", "output": "JSONDecodeError", "status": {"code": "ERROR"}}},
+    {"traceId": "demo-trace-1", "name": "answer", "startTimeUnixNano": 400, "attributes": {}}
+  ]
+}
