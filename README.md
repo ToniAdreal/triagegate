@@ -6,8 +6,10 @@ decides whether the agent may act alone or has to hand the issue to a human.
 
 Built for the Future AGI Hacks build phase. Problem statement entered:
 customer support and experience. Track entered: **Best agent for a real job**.
-Everything here runs offline with the Python standard library: no API key, no
-paid model, no network.
+The triage core runs offline with the Python standard library: no API key, no
+paid model, no network call. Tracing is the one part that talks to a service:
+it writes local JSONL by default, or exports the same spans to Future AGI
+through its OpenTelemetry instrumentation when `TRACING_BACKEND=futureagi`.
 
 ## Why
 
@@ -222,10 +224,10 @@ committed.
 ## Layout
 
 ```
-triagegate/   models, policy card and gate, retriever, agent, evidence chain, tracing
+triagegate/   models, policy card and gate, retriever, agent, queue runner, evidence chain, tracing
 data/         synthetic issue set
 evals/        evaluation harnesses (triage and run diagnosis) with JSON reports
-tests/        13 unit tests
+tests/        22 unit tests
 ```
 
 MIT licensed.
