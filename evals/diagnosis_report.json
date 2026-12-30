@@ -1,0 +1,11 @@
+{
+  "declined": 1,
+  "failures": 6,
+  "false_alarms_on_successful_runs": 0,
+  "located_correctly": 5,
+  "located_wrongly": 0,
+  "precision": 1.0,
+  "recall": 0.833,
+  "runs": 9,
+  "successes": 3
+}
