@@ -4,9 +4,10 @@ An issue-triage agent that has to show its work. Every label, duplicate match an
 priority it proposes carries the evidence behind it, and a written rule card
 decides whether the agent may act alone or has to hand the issue to a human.
 
-Built for the Future AGI Hacks build phase (track: Engineering at enterprise
-scale). Everything here runs offline with the Python standard library: no API
-key, no paid model, no network.
+Built for the Future AGI Hacks build phase. Problem statement entered:
+customer support and experience. Track entered: **Best agent for a real job**.
+Everything here runs offline with the Python standard library: no API key, no
+paid model, no network.
 
 ## Why
 
@@ -95,11 +96,13 @@ Status: exercised against a live project. `python3 evals/run_evals.py` with
 Credentials live in a local `.env` (git-ignored) as `FI_API_KEY` and
 `FI_SECRET_KEY`; nothing is hard-coded and no key is committed.
 
-## Diagnosing a recorded run (contest track 4)
+## Diagnosing a recorded run
 
-Track 4 of the hackathon asks for a tool that takes recorded agent runs and
-points at the step that broke, without crying wolf. `triagegate/diagnosis.py`
-does that with the same discipline as the triage side: every diagnosis lists the
+The repository also ships a tool that takes recorded agent runs and points at
+the step that broke, without crying wolf. `triagegate/diagnosis.py` does that
+with the same discipline as the triage side, and it reads OpenTelemetry-shaped
+spans or this repo's own JSONL; it does not read TrajectDB, and no TrajectDB
+integration is claimed: every diagnosis lists the
 signals behind it, and a run whose signals disagree is reported as
 `insufficient_evidence` rather than guessed at.
 
@@ -166,12 +169,13 @@ right diagnosis.
   the gate's behaviour, not evidence about any real repository or any real agent
   run.
 * The adapters read OpenTelemetry-shaped spans and this repo's JSONL, both
-  tested against a local sample. The TrajectDB export the contest track expects
-  has not been seen yet, so that mapping is still to be written.
+  tested against a local sample. TrajectDB's export format has never been seen,
+  so there is no TrajectDB adapter and none is claimed.
 * No real model has been called yet: the OpenAI-compatible client is written and
   unit-tested against a fake, but no endpoint has been exercised.
-* The Future AGI adapter is written against the platform's tracing interface but
-  has not been exercised against a live project yet.
+* The Future AGI adapter is live: the eval run exports `issue.received` and
+  `decision.made` spans to the `triagegate` project on the Future AGI platform,
+  verified in its Tracing view on 2026-12-29.
 
 ## What existed before 15 December 2026
 
